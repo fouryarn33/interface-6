@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Landing Interface – Dramatic 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-deep:   #0d0628;
+  --bg-mid:    #150b3a;
+  --purple:    #6c22e0;
+  --purple2:   #8b3cf7;
+  --violet:    #4a1a9e;
+  --pink:      #e0389a;
+  --pink2:     #f04db3;
+  --gold:      #f5c842;
+  --cyan:      #47d4f5;
+  --text:      #ffffff;
+  --dim:       rgba(255,255,255,0.65);
+}
+
+html, body {
+  width: 100%; height: 100%;
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg-deep);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── Full-page hero ── */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(160deg, #1a0845 0%, #0e063a 40%, #0a0530 100%);
+}
+
+/* ── Glow blobs ── */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.blob-tl {
+  width: 500px; height: 400px;
+  background: radial-gradient(circle, rgba(80,20,200,0.55), transparent 70%);
+  top: -100px; left: -80px;
+}
+.blob-tr {
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, rgba(40,10,130,0.7), transparent 70%);
+  top: -60px; right: -60px;
+}
+.blob-center {
+  width: 700px; height: 500px;
+  background: radial-gradient(circle, rgba(100,30,220,0.3), transparent 65%);
+  top: 15%; left: 30%;
+  transform: translateX(-50%);
+  animation: pulse 8s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:0.6;transform:translateX(-50%) scale(1)} 50%{opacity:1;transform:translateX(-50%) scale(1.08)} }
+
+/* ── NAV ── */
+nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 60px;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  color: #fff;
+}
+
+.logo-icon {
+  width: 28px; height: 28px;
+  background: linear-gradient(135deg, var(--purple2), var(--pink));
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  gap: 38px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--dim);
+  transition: color 0.2s;
+  position: relative;
+}
+
+.nav-links a:hover { color: #fff; }
+
+.nav-links a.active {
+  color: #fff;
+}
+
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -5px; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--pink), var(--purple2));
+  border-radius: 2px;
+}
+
+/* ── Content layout ── */
+.content {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 20px 60px 0;
+  gap: 60px;
+}
+
+/* ── Left copy ── */
+.copy {
+  flex: 0 0 400px;
+  max-width: 400px;
+}
+
+.copy h1 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+
+.copy p {
+  color: var(--dim);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  font-weight: 400;
+  margin-bottom: 36px;
+  max-width: 340px;
+}
+
+.cta-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.btn {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 50px;
+  padding: 13px 30px;
+  cursor: pointer;
+  transition: all 0.25s;
+  letter-spacing: 0.02em;
+}
+
+.btn:active { transform: scale(0.96); }
+
+.btn-pink {
+  background: linear-gradient(135deg, var(--pink), #c0287f);
+  color: #fff;
+  box-shadow: 0 6px 28px rgba(224,56,154,0.45);
+}
+
+.btn-pink:hover {
+  box-shadow: 0 8px 36px rgba(224,56,154,0.65);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255,255,255,0.3);
+  padding: 11px 28px;
+}
+
+.btn-outline:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(255,255,255,0.55);
+}
+
+/* ── 3D Visual – COMPLETELY TRANSFORMED ── */
+.visual {
+  flex: 1;
+  position: relative;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+}
+
+/* Main 3D scene */
+.scene-3d {
+  position: relative;
+  width: 500px;
+  height: 400px;
+  transform-style: preserve-3d;
+  animation: rotate3D 12s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes rotate3D {
+  0%, 100% { transform: rotateY(0deg) rotateX(5deg); }
+  25% { transform: rotateY(15deg) rotateX(8deg); }
+  50% { transform: rotateY(0deg) rotateX(15deg); }
+  75% { transform: rotateY(-15deg) rotateX(8deg); }
+}
+
+/* Floating cubes background */
+.cube-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.cube-bg span {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, rgba(108,34,224,0.3), rgba(224,56,154,0.2));
+  border: 1px solid rgba(255,255,255,0.1);
+  transform-style: preserve-3d;
+  animation: cubeFloat 8s infinite;
+}
+
+.cube-bg span:nth-child(1) {
+  top: 20px;
+  left: 100px;
+  transform: translateZ(-100px) rotateX(20deg) rotateY(30deg);
+  animation-delay: -2s;
+}
+
+.cube-bg span:nth-child(2) {
+  bottom: 50px;
+  right: 80px;
+  width: 80px;
+  height: 80px;
+  transform: translateZ(-150px) rotateX(-15deg) rotateY(45deg);
+  animation-delay: -4s;
+}
+
+.cube-bg span:nth-child(3) {
+  top: 150px;
+  right: 150px;
+  width: 40px;
+  height: 40px;
+  transform: translateZ(-200px) rotateX(40deg) rotateY(20deg);
+  animation-delay: -1s;
+}
+
+@keyframes cubeFloat {
+  0%, 100% { transform: translateZ(-100px) rotateX(20deg) rotateY(30deg) translateY(0); }
+  50% { transform: translateZ(-100px) rotateX(25deg) rotateY(35deg) translateY(-20px); }
+}
+
+/* Main 3D card stack */
+.card-stack {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+/* Floating platform */
+.platform {
+  position: absolute;
+  width: 320px;
+  height: 40px;
+  bottom: 40px;
+  left: 90px;
+  background: linear-gradient(180deg, rgba(139,60,247,0.3), rgba(74,26,158,0.5));
+  border: 1px solid rgba(139,60,247,0.5);
+  transform: translateZ(-30px) rotateX(90deg);
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(139,60,247,0.3);
+  backdrop-filter: blur(5px);
+}
+
+/* 3D Cards */
+.card-3d {
+  position: absolute;
+  width: 240px;
+  height: 160px;
+  background: linear-gradient(145deg, rgba(50,20,120,0.9), rgba(30,10,90,0.95));
+  border: 2px solid rgba(139,60,247,0.6);
+  border-radius: 20px;
+  transform-style: preserve-3d;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 30px rgba(139,60,247,0.3);
+  backdrop-filter: blur(5px);
+  transition: transform 0.3s;
+}
+
+.card-3d::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent 50%);
+  pointer-events: none;
+}
+
+.card-3d.card1 {
+  bottom: 80px;
+  left: 80px;
+  transform: translateZ(20px) rotateY(10deg) rotateX(5deg);
+  animation: cardFloat1 5s infinite;
+}
+
+.card-3d.card2 {
+  width: 200px;
+  height: 130px;
+  top: 100px;
+  right: 60px;
+  background: linear-gradient(145deg, rgba(139,60,247,0.9), rgba(74,26,158,0.95));
+  transform: translateZ(40px) rotateY(-15deg) rotateX(10deg);
+  animation: cardFloat2 6s infinite;
+  border-color: rgba(224,56,154,0.6);
+}
+
+.card-3d.card3 {
+  width: 180px;
+  height: 120px;
+  top: 180px;
+  left: 150px;
+  background: linear-gradient(145deg, rgba(224,56,154,0.9), rgba(139,60,247,0.9));
+  transform: translateZ(60px) rotateY(5deg) rotateX(-5deg);
+  animation: cardFloat3 7s infinite;
+  border-color: rgba(245,200,66,0.6);
+}
+
+@keyframes cardFloat1 {
+  0%, 100% { transform: translateZ(20px) rotateY(10deg) rotateX(5deg) translateY(0); }
+  50% { transform: translateZ(30px) rotateY(12deg) rotateX(7deg) translateY(-10px); }
+}
+
+@keyframes cardFloat2 {
+  0%, 100% { transform: translateZ(40px) rotateY(-15deg) rotateX(10deg) translateY(0); }
+  50% { transform: translateZ(50px) rotateY(-18deg) rotateX(12deg) translateY(-15px); }
+}
+
+@keyframes cardFloat3 {
+  0%, 100% { transform: translateZ(60px) rotateY(5deg) rotateX(-5deg) translateY(0); }
+  50% { transform: translateZ(70px) rotateY(7deg) rotateX(-7deg) translateY(-12px); }
+}
+
+/* Card content */
+.card-content {
+  padding: 16px;
+  color: white;
+}
+
+.card-bar {
+  height: 8px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 4px;
+  margin-bottom: 10px;
+  width: 70%;
+}
+
+.card-line {
+  height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  margin-bottom: 8px;
+}
+
+.card-line.short { width: 50%; }
+.card-line.medium { width: 80%; }
+.card-line.long { width: 95%; }
+
+/* Floating icons */
+.float-icon {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--gold), #f0a822);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 10px 30px rgba(245,200,66,0.4);
+  transform-style: preserve-3d;
+  animation: iconFloat 4s infinite;
+}
+
+.float-icon.icon1 {
+  top: 50px;
+  right: 120px;
+  transform: translateZ(80px) rotate(15deg);
+  animation-delay: -1s;
+}
+
+.float-icon.icon2 {
+  bottom: 120px;
+  left: 50px;
+  transform: translateZ(100px) rotate(-10deg);
+  background: linear-gradient(135deg, var(--cyan), #2aa0c0);
+  box-shadow: 0 10px 30px rgba(71,212,245,0.4);
+  animation-delay: -2s;
+}
+
+.float-icon.icon3 {
+  top: 200px;
+  right: 180px;
+  transform: translateZ(120px) rotate(25deg);
+  background: linear-gradient(135deg, var(--pink), #b03080);
+  box-shadow: 0 10px 30px rgba(224,56,154,0.4);
+  animation-delay: -3s;
+}
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateZ(80px) rotate(15deg) translateY(0); }
+  50% { transform: translateZ(90px) rotate(20deg) translateY(-15px); }
+}
+
+/* Glowing rings */
+.ring-3d {
+  position: absolute;
+  border: 2px solid rgba(139,60,247,0.3);
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  animation: ringRotate 10s infinite linear;
+}
+
+.ring-3d.ring1 {
+  width: 300px;
+  height: 300px;
+  top: 50px;
+  left: 100px;
+  transform: translateZ(-50px) rotateX(75deg) rotateY(10deg);
+  border-color: rgba(224,56,154,0.2);
+}
+
+.ring-3d.ring2 {
+  width: 200px;
+  height: 200px;
+  top: 100px;
+  left: 150px;
+  transform: translateZ(0px) rotateX(60deg) rotateY(-15deg);
+  border-color: rgba(245,200,66,0.2);
+  border-width: 3px;
+  animation-direction: reverse;
+}
+
+@keyframes ringRotate {
+  from { transform: translateZ(-50px) rotateX(75deg) rotateY(0deg); }
+  to { transform: translateZ(-50px) rotateX(75deg) rotateY(360deg); }
+}
+
+/* Particles */
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  animation: particleFloat 3s infinite;
+}
+
+.particle:nth-child(1) { top: 30px; left: 200px; transform: translateZ(150px); animation-delay: 0s; }
+.particle:nth-child(2) { top: 300px; left: 300px; transform: translateZ(80px); animation-delay: -1s; }
+.particle:nth-child(3) { top: 150px; left: 350px; transform: translateZ(200px); animation-delay: -2s; }
+.particle:nth-child(4) { top: 250px; left: 100px; transform: translateZ(120px); animation-delay: -1.5s; }
+.particle:nth-child(5) { top: 80px; left: 280px; transform: translateZ(180px); animation-delay: -0.5s; }
+
+@keyframes particleFloat {
+  0%, 100% { transform: translateZ(150px) translateY(0); opacity: 1; }
+  50% { transform: translateZ(200px) translateY(-20px); opacity: 0.5; }
+}
+
+/* Glass sphere */
+.sphere-3d {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  top: 150px;
+  right: 140px;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(139,60,247,0.3));
+  border-radius: 50%;
+  transform: translateZ(150px);
+  box-shadow: 0 0 40px rgba(139,60,247,0.5);
+  backdrop-filter: blur(5px);
+  animation: spherePulse 4s infinite;
+}
+
+@keyframes spherePulse {
+  0%, 100% { transform: translateZ(150px) scale(1); opacity: 0.8; }
+  50% { transform: translateZ(180px) scale(1.2); opacity: 1; }
+}
+
+/* 3D Text */
+.text-3d {
+  position: absolute;
+  font-size: 2rem;
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  transform-style: preserve-3d;
+  animation: text3DFloat 5s infinite;
+}
+
+.text-3d.text1 {
+  top: 220px;
+  left: 200px;
+  transform: translateZ(200px) rotateY(15deg);
+  color: var(--gold);
+  font-size: 2.5rem;
+}
+
+.text-3d.text2 {
+  top: 80px;
+  right: 200px;
+  transform: translateZ(120px) rotateY(-10deg);
+  color: var(--cyan);
+  font-size: 2rem;
+  animation-delay: -2s;
+}
+
+@keyframes text3DFloat {
+  0%, 100% { transform: translateZ(200px) rotateY(15deg) translateY(0); }
+  50% { transform: translateZ(220px) rotateY(20deg) translateY(-15px); }
+}
+
+/* Waves (unchanged) */
+.waves {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 200px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.waves svg {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 100%;
+}
+
+/* Read more (unchanged) */
+.read-more {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--dim);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: color 0.2s;
+  animation: bounce 2.5s ease-in-out infinite;
+}
+
+.read-more:hover { color: #fff; }
+
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(6px); }
+}
+
+.read-more svg { opacity: 0.6; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  nav { padding: 20px 28px; }
+  .content { flex-direction: column; padding: 30px 28px 0; align-items: flex-start; }
+  .copy { max-width: 100%; flex: unset; }
+  .visual { width: 100%; height: 400px; }
+  .scene-3d { transform: scale(0.7); }
+}
+
+@media (max-width: 600px) {
+  .scene-3d { transform: scale(0.5); }
+}
+</style>
+</head>
+<body>
+<section class="hero">
+
+  <!-- Ambient blobs (unchanged) -->
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-tr"></div>
+  <div class="blob blob-center"></div>
+
+  <!-- Navbar (unchanged) -->
+  <nav>
+    <div class="nav-logo">
+      <div class="logo-icon"></div>
+      COMPANY LOGO
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Career</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main content -->
+  <div class="content">
+
+    <!-- Left copy (identical) -->
+    <div class="copy">
+      <h1>Adaptive web<br>design</h1>
+      <p>Lorem ipsum dolor sit amet, consectetur elit, sed do eiusmod tempor incididunt ut dolore magna aliqua. Ut enim ad minim nostrud consequat.</p>
+      <div class="cta-row">
+        <button class="btn btn-pink">Get Started</button>
+        <button class="btn btn-outline">View Demo</button>
+      </div>
+    </div>
+
+    <!-- Right 3D visual – COMPLETELY TRANSFORMED with dramatic 3D effects -->
+    <div class="visual">
+      <div class="scene-3d">
+        <!-- Background floating cubes -->
+        <div class="cube-bg">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <!-- Glowing rings -->
+        <div class="ring-3d ring1"></div>
+        <div class="ring-3d ring2"></div>
+
+        <!-- Main card stack -->
+        <div class="card-stack">
+          <!-- Floating platform -->
+          <div class="platform"></div>
+
+          <!-- 3D Cards -->
+          <div class="card-3d card1">
+            <div class="card-content">
+              <div class="card-bar"></div>
+              <div class="card-line long"></div>
+              <div class="card-line medium"></div>
+              <div class="card-line short"></div>
+            </div>
+          </div>
+
+          <div class="card-3d card2">
+            <div class="card-content">
+              <div class="card-bar" style="width: 60%;"></div>
+              <div class="card-line long"></div>
+              <div class="card-line medium"></div>
+            </div>
+          </div>
+
+          <div class="card-3d card3">
+            <div class="card-content">
+              <div class="card-bar" style="width: 50%;"></div>
+              <div class="card-line medium"></div>
+              <div class="card-line short"></div>
+            </div>
+          </div>
+
+          <!-- Floating icons -->
+          <div class="float-icon icon1">⚡</div>
+          <div class="float-icon icon2">💎</div>
+          <div class="float-icon icon3">🚀</div>
+
+          <!-- Glass sphere -->
+          <div class="sphere-3d"></div>
+
+          <!-- 3D Text -->
+          <div class="text-3d text1">3D</div>
+          <div class="text-3d text2">WEB</div>
+
+          <!-- Particles -->
+          <div class="particle"></div>
+          <div class="particle"></div>
+          <div class="particle"></div>
+          <div class="particle"></div>
+          <div class="particle"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Waves (unchanged) -->
+  <div class="waves">
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,120 C200,180 400,60 600,100 C800,140 1000,60 1200,90 C1320,110 1400,80 1440,70 L1440,200 L0,200 Z" fill="rgba(30,10,80,0.6)"/>
+      <path d="M0,150 C250,100 500,170 750,130 C1000,90 1250,160 1440,120 L1440,200 L0,200 Z" fill="rgba(20,6,60,0.8)"/>
+      <path d="M0,170 C300,140 600,190 900,160 C1100,140 1300,175 1440,155 L1440,200 L0,200 Z" fill="rgba(13,6,40,0.95)"/>
+    </svg>
+  </div>
+
+  <!-- Read more (unchanged) -->
+  <div class="read-more">
+    read more
+    <svg width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M1 1L8 9L15 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+</section>
+</body>
+</html>
